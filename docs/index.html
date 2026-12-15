@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vector Cursive Ruling Geometry: Zaner-Bloser 14°, D'Nealian 29°, HWT &amp; French NF Q 03-008 Seyès</title>
+  <meta name="description" content="Open engineering specification for printable vector cursive handwriting ruling geometry: Zaner-Bloser 14°/76°, D'Nealian 29°/61°, HWT double-line tracks, and French NF Q 03-008 Grands Carreaux Seyès 8mm/2mm grids." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://abigaildavised.github.io/cursive-handwriting-vector-specs/" />
+  <style>
+    :root { --ink: #0f172a; --muted: #475569; --line: #cbd5e1; --bg: #f8fafc; --accent: #0369a1; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: var(--ink); background: var(--bg); margin: 0; line-height: 1.7; }
+    main { max-width: 860px; margin: 0 auto; padding: 48px 24px 72px; background: #fff; box-shadow: 0 1px 3px rgba(15,23,42,.06); }
+    h1 { font-size: 2rem; line-height: 1.25; margin-top: 0; letter-spacing: -0.02em; }
+    h2 { margin-top: 2.2rem; border-bottom: 1px solid var(--line); padding-bottom: 6px; font-size: 1.35rem; }
+    h3 { margin-top: 1.4rem; font-size: 1.1rem; }
+    p { margin: 0.9rem 0; color: #1e293b; }
+    .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 24px; }
+    table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.94rem; }
+    th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; }
+    th { background: #f1f5f9; font-weight: 600; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #f1f5f9; border-radius: 4px; }
+    code { padding: 2px 5px; font-size: 0.9em; }
+    pre { padding: 14px 16px; overflow-x: auto; font-size: 0.88rem; }
+    a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    figure { margin: 22px 0; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: #fcfdff; }
+    figcaption { font-size: 0.86rem; color: var(--muted); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="meta">Open Specification v2.1 · Maintained by AbigailDavised · Updated December 2026</p>
+    <h1>Vector Cursive Ruling Geometry: Zaner-Bloser 14°, D'Nealian 29°, HWT &amp; French NF Q 03-008 Seyès</h1>
+
+    <p>When elementary educators print cursive handwriting worksheets from a web browser, two subtle rendering bugs regularly undermine classroom practice: browser rasterization blurring dotted tracing paths, and mismatched ruling heights between US Letter (215.9 × 279.4 mm) and ISO 216 A4 (210 × 297 mm) sheets. This open technical specification defines exact millimeter-to-typographic-point (<code>1 mm = 72 / 25.4 pt ≈ 2.83465 pt</code>) geometry for North American four-line staves, two-line occupational therapy tracks, and the French <strong>NF Q 03-008 Grands Carreaux Seyès</strong> grid.</p>
+
+    <h2>1. Slant Angle Trigonometry: Zaner-Bloser vs. D'Nealian vs. HWT</h2>
+    <p>Penmanship curricula specify slant either as degrees clockwise from vertical (<code>θ</code>) or counterclockwise from the horizontal baseline (<code>90° − θ</code>). Given a stave height <code>H</code> in millimeters, the horizontal offset <code>Δx</code> of a diagonal slant guide rail from the bottom baseline to the top ascender line is <code>Δx = H · tan(θ)</code>, and the guide rail segment length is <code>L = H / cos(θ)</code>.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Curriculum Standard</th>
+          <th>Slant from Vertical (θ)</th>
+          <th>Baseline Angle</th>
+          <th>tan(θ) Offset per 16 mm Stave</th>
+          <th>Primary Pedagogical Use</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Zaner-Bloser Traditional</strong></td>
+          <td>14°</td>
+          <td>76°</td>
+          <td>3.989 mm</td>
+          <td>Grades 2–5 classic oval cursive</td>
+        </tr>
+        <tr>
+          <td><strong>D'Nealian Continuous-Stroke</strong></td>
+          <td>29°</td>
+          <td>61°</td>
+          <td>8.869 mm</td>
+          <td>Grades K–3 slanted manuscript-to-cursive bridge</td>
+        </tr>
+        <tr>
+          <td><strong>Handwriting Without Tears (HWT)</strong></td>
+          <td>0° (upright)</td>
+          <td>90°</td>
+          <td>0.000 mm</td>
+          <td>Pre-K–G3 double-line track, low visual clutter</td>
+        </tr>
+        <tr>
+          <td><strong>French NF Q 03-008 Seyès</strong></td>
+          <td>0° grid / 5–10° script</td>
+          <td>90° grid</td>
+          <td>0.000 mm grid</td>
+          <td>CP–CM2 French &amp; Francophone schools</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <figure>
+      <svg viewBox="0 0 760 150" width="100%" height="150" role="img" aria-label="Comparison of 14 degree Zaner-Bloser and 29 degree D'Nealian slant rails on a four-line cursive stave">
+        <rect x="0" y="0" width="760" height="150" fill="#ffffff" />
+        <line x1="20" y1="26" x2="740" y2="26" stroke="#93c5fd" stroke-width="1.5" />
+        <line x1="20" y1="68" x2="740" y2="68" stroke="#60a5fa" stroke-width="1.2" stroke-dasharray="6 5" />
+        <line x1="20" y1="110" x2="740" y2="110" stroke="#ef4444" stroke-width="1.8" />
+        <line x1="20" y1="138" x2="740" y2="138" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4" />
+        <!-- Zaner-Bloser 14 deg guides -->
+        <line x1="120" y1="110" x2="141" y2="26" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="3 3" />
+        <line x1="200" y1="110" x2="221" y2="26" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="3 3" />
+        <text x="85" y="18" font-size="12" fill="#0369a1" font-family="sans-serif">Zaner-Bloser 14° (76° baseline)</text>
+        <!-- D'Nealian 29 deg guides -->
+        <line x1="450" y1="110" x2="497" y2="26" stroke="#4f46e5" stroke-width="1.5" stroke-dasharray="3 3" />
+        <line x1="550" y1="110" x2="597" y2="26" stroke="#4f46e5" stroke-width="1.5" stroke-dasharray="3 3" />
+        <text x="435" y="18" font-size="12" fill="#4338ca" font-family="sans-serif">D'Nealian 29° (61° baseline)</text>
+      </svg>
+      <figcaption>Figure 1: Vector four-line stave (ascender, dashed midline, red baseline, descender) showing 14° Zaner-Bloser vs. 29° D'Nealian slant rails.</figcaption>
+    </figure>
+
+    <h2>2. Grade-Level Line Heights &amp; Multi-Student Classroom Batching</h2>
+    <p>Young learners require progressively tighter vertical amplitude as fine-motor control matures. Rather than scaling a single static font size linearly, production worksheet engines pair discrete stave heights with matching row gaps so ascenders and descenders never collide across lines:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Grade Band</th>
+          <th>Total Stave (mm)</th>
+          <th>x-Height (mm)</th>
+          <th>Ascender / Descender</th>
+          <th>Row Gap (mm)</th>
+          <th>Lines per Letter Page</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Pre-K (Early Motor)</td>
+          <td>24.0 mm (68.03 pt)</td>
+          <td>10.0 mm</td>
+          <td>7.0 mm / 7.0 mm</td>
+          <td>6.0 mm</td>
+          <td>6 rows</td>
+        </tr>
+        <tr>
+          <td>Grades K–2 (Foundational)</td>
+          <td>16.0 mm (45.35 pt)</td>
+          <td>6.5 mm</td>
+          <td>4.75 mm / 4.75 mm</td>
+          <td>5.0 mm</td>
+          <td>9 rows</td>
+        </tr>
+        <tr>
+          <td>Grades 3–5 (Fluency)</td>
+          <td>11.5 mm (32.60 pt)</td>
+          <td>4.5 mm</td>
+          <td>3.5 mm / 3.5 mm</td>
+          <td>4.0 mm</td>
+          <td>12 rows</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>In classroom deployments, teachers frequently prepare individualized sheets for an entire class of 25–30 students. A client-side vector renderer keeps student rosters strictly inside browser memory—eliminating server transmission of children's names—while emitting one dedicated worksheet page per valid roster line and automatically shrinking long or hyphenated names to fit the printable width. Educators looking for a reference implementation of this client-side workflow can inspect the <a href="https://printcursive.com/names">30-student classroom cursive name roster generator</a>.</p>
+
+    <h2>3. French NF Q 03-008 Grands Carreaux Seyès Grid Specification</h2>
+    <p>Unlike North American four-line paper, French elementary handwriting relies on the <strong>NF Q 03-008</strong> Seyès grid: an <code>8 mm × 8 mm</code> primary square subdivided vertically into four <code>2 mm</code> horizontal bands called <em>interlignes</em>. Lowercase letters occupy exactly <code>1 interligne</code> (2 mm), short ascenders (<code>d</code>, <code>t</code>) rise to <code>2 interlignes</code> (4 mm), full loops (<code>b</code>, <code>f</code>, <code>h</code>, <code>k</code>, <code>l</code>) reach <code>3 interlignes</code> (6 mm), and descenders (<code>f</code>, <code>g</code>, <code>j</code>, <code>p</code>, <code>q</code>, <code>y</code>, <code>z</code>) extend <code>2 interlignes</code> (4 mm) below the thick violet baseline.</p>
+
+    <pre><code>// Exact ISO 216 A4 Seyès printable grid calculation (NF Q 03-008)
+const A4_WIDTH_MM = 210, A4_HEIGHT_MM = 297;
+const MARGIN_LEFT_MM = 32, MARGIN_RIGHT_MM = 12, MARGIN_TOP_MM = 20, MARGIN_BOTTOM_MM = 16;
+const primaryCols = Math.floor((A4_WIDTH_MM - MARGIN_LEFT_MM - MARGIN_RIGHT_MM) / 8); // 20 columns
+const primaryRows = Math.floor((A4_HEIGHT_MM - MARGIN_TOP_MM - MARGIN_BOTTOM_MM) / 8); // 32 rows (128 interlignes)</code></pre>
+
+    <p>Because printers apply browser-specific scaling when CSS pixels are converted from <code>96 dpi</code>, generating true <code>1:1</code> millimeter coordinates directly in PDF points guarantees that a physical ruler placed on the printed sheet measures exactly <code>8.0 mm</code> per square. A live browser implementation is available on the <a href="https://printcursive.com/fr/feuille-seyes-a-imprimer">printable NF Q 03-008 Seyès 2mm French ruled paper</a> studio.</p>
+
+    <h2>4. High-Bridge Ligatures &amp; Romance-Language Diacritics</h2>
+    <p>Four lowercase cursive letters—<code>b</code>, <code>o</code>, <code>v</code>, and <code>w</code>—terminate at the dashed midline instead of dropping to the baseline. When followed by another lowercase glyph, they form a suspended "tow-rope" bridge that alters the entry stroke of the following letter. For example, in Spanish and Italian names, the sequence <code>b → e</code> or <code>v → a</code> requires learners to keep the pen elevated at the midline before curving into the next oval.</p>
+
+    <p>Practical classroom examples illustrate why five-tier pedagogical scaffolding (exemplar model, dotted ligatures, faded ghosting, initial cue, and independent ruling) outperforms plain tracing fonts. Compare a high-bridge <code>b → e</code> transition in the <a href="https://printcursive.com/es/names/isabella">Spanish cursive name tracing sheet for Isabella</a> against an opening-loop and midline-flow pattern in the <a href="https://printcursive.com/es/names/valentina">Valentina cursive ligature worksheet example</a>. Similarly, accented numerals and spelling drills in Romance languages—such as <em>três</em>, <em>dezesseis</em>, and <em>vinte</em>—require delayed pen-lift placement for acute, circumflex, and tilde diacritics, demonstrated in these <a href="https://printcursive.com/pt/worksheets/number-words-spelling-cursive">Portuguese cursive number-word spelling drills</a>.</p>
+
+    <h2>5. Print Integrity Checklist for Browser PDF Engines</h2>
+    <ul>
+      <li><strong>Zero Raster Fallback:</strong> Emit vector SVG paths or PDF Bézier curves so diagonal dotted guidelines remain crisp at 600+ DPI office laser printers.</li>
+      <li><strong>High-Contrast B&amp;W Mode:</strong> Provide a monochrome ink-saving toggle that maps red baselines and blue midlines to distinct grayscale weights (<code>#111827</code> solid vs. <code>#6b7280</code> dashed) for school photocopiers.</li>
+      <li><strong>Left-Handed Layout Guard:</strong> Keep exemplar models on both left and right margins or above the writing track so left-handed students never occlude the reference letters with their writing hand.</li>
+      <li><strong>Optional Branding Toggle:</strong> Allow educators to disable page footers for clean, unbranded classroom binders and assessments.</li>
+    </ul>
+  </main>
+</body>
+</html>
